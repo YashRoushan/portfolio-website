@@ -500,7 +500,6 @@ export function Home() {
               <div>
                 <h3>Dalhousie University</h3>
                 <p>Bachelor of Computer Science · Completed September 2026</p>
-                <p>Convocation October 2026</p>
               </div>
             </div>
             <ul>
