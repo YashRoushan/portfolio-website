@@ -450,7 +450,7 @@ export function Home() {
 
         <section className="section container scroll-chapter" id="more-projects" aria-labelledby="more-projects-title">
           <div className="chapter-heading"><h2 id="more-projects-title">Coursework &amp; experiments<span className="accent">.</span></h2></div>
-          <details className="coursework-disclosure">
+          <details className="coursework-disclosure" open>
             <summary>
               <span><span className="when-closed">Show</span><span className="when-open">Hide</span> {repositoryProjects.length} coursework projects</span>
               <ChevronDown {...iconProps} />

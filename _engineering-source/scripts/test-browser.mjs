@@ -66,7 +66,7 @@ async function pinnedSections(page) {
   await expect(experienceTitle).toBeInViewport();
   const mobile = page.viewportSize().width <= 800;
   assert.ok(await top(experienceTitle) >= frame.height - 1, "Header must not cover the anchor");
-  await page.locator(".coursework-disclosure summary").click();
+  await expect(page.locator(".coursework-disclosure")).toHaveAttribute("open", "");
   await page.mouse.move(frame.width / 2, page.viewportSize().height / 2);
 
   for (const id of ["work", "experience", "expertise", "more-projects"]) {
@@ -176,14 +176,15 @@ async function portfolio(page, mobile) {
   await expect(links.nth(1)).toHaveAttribute("aria-current", "location");
   const coursework = page.locator(".coursework-disclosure");
   const toggle = coursework.locator("summary");
-  await expect(toggle).toHaveAccessibleName("Show 7 coursework projects");
-  await expect(coursework).not.toHaveAttribute("open", "");
-  await expect(coursework.locator("article:visible")).toHaveCount(0);
-  await toggle.press("Enter");
+  await expect(toggle).toHaveAccessibleName("Hide 7 coursework projects");
+  await expect(coursework).toHaveAttribute("open", "");
   await expect(coursework.locator("article:visible")).toHaveCount(7);
   await expect(coursework.getByRole("heading", { name: "Quick Cash" })).toBeVisible();
-  await toggle.press("Space");
+  await toggle.press("Enter");
+  await expect(toggle).toHaveAccessibleName("Show 7 coursework projects");
   await expect(coursework.locator("article:visible")).toHaveCount(0);
+  await toggle.press("Space");
+  await expect(coursework.locator("article:visible")).toHaveCount(7);
   await fitsViewport(page);
   await a11y(page);
   const resumeLink = page.getByRole("link", { name: "View my résumé" });
