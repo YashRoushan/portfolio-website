@@ -379,18 +379,6 @@ export function Home() {
         >
           <div className="chapter-heading">
             <h2 id="experience-title">Professional experience<span className="accent">.</span></h2>
-
-            <div className="experience-metrics">
-              <div>
-                <strong>319</strong>
-                <span>Cisco ISE nodes audited</span>
-              </div>
-              <div>
-                <strong>3</strong>
-                <span>SolarWinds dashboards built</span>
-              </div>
-            </div>
-            <p className="metric-source">Network Analyst · Irving Oil</p>
           </div>
           <div className="timeline">
             {experience.map(role => (

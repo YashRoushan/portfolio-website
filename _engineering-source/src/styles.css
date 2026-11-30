@@ -849,39 +849,12 @@ h2 {
   gap: 100px;
   padding-top: 125px;
 }
-.experience-intro > p:not(.eyebrow, .metric-source) {
+.experience-intro > p:not(.eyebrow) {
   font-size: 14px;
   line-height: 1.8;
   color: var(--muted);
   max-width: 325px;
   margin-top: 24px;
-}
-.experience-metrics {
-  display: flex;
-  gap: 39px;
-  margin-top: 40px;
-}
-.experience-metrics > div {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.experience-metrics strong {
-  font-size: 46px;
-  font-weight: 450;
-  letter-spacing: -0.055em;
-  color: var(--accent);
-  line-height: 1;
-}
-.experience-metrics span {
-  font-size: 11px;
-  color: var(--muted);
-}
-.metric-source {
-  margin-top: 18px;
-  color: var(--subtle);
-  font-size: 11px;
-  font-family: var(--mono);
 }
 .timeline {
   position: relative;
@@ -1987,21 +1960,8 @@ tfoot th {
     gap: 38px;
     grid-template-columns: 0.8fr 1.2fr;
   }
-  .experience-intro > p:not(.eyebrow, .metric-source) {
+  .experience-intro > p:not(.eyebrow) {
     font-size: 13px;
-  }
-  .experience-metrics {
-    gap: 24px;
-  }
-  .experience-metrics strong {
-    font-size: 38px;
-  }
-  .experience-metrics span {
-    font-size: 11px;
-    max-width: 90px;
-  }
-  .metric-source {
-    font-size: 11px;
   }
   .role-heading h3 {
     font-size: 18px;
@@ -2376,24 +2336,10 @@ tfoot th {
   .about-title h2 br {
     display: none;
   }
-  .experience-intro > p:not(.eyebrow, .metric-source) {
+  .experience-intro > p:not(.eyebrow) {
     max-width: 430px;
     font-size: 14px;
     margin-top: 18px;
-  }
-  .experience-metrics {
-    gap: 45px;
-    margin-top: 28px;
-  }
-  .experience-metrics strong {
-    font-size: 43px;
-  }
-  .experience-metrics span {
-    max-width: none;
-    font-size: 11px;
-  }
-  .metric-source {
-    font-size: 11px;
   }
   .timeline {
     margin-left: 4px;
@@ -3234,8 +3180,6 @@ tfoot th {
     font-size: clamp(21px, 4.5vw, 30px);
     line-height: 1.15;
   }
-  .chapter-heading .experience-metrics { margin-top: 0; }
-  .chapter-heading .metric-source { margin: 12px 0 24px; }
 }
 @media screen and (max-width: 700px) {
   .home-page:not(.has-js) { --header-offset: 0px; }
