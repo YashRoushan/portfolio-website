@@ -925,12 +925,6 @@ h2 {
 .role[open] .role-heading > svg {
   transform: rotate(180deg);
 }
-.role summary > p {
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 1.75;
-  margin-top: 12px;
-}
 .role-details > .technical-label {
   font-size: 11px;
   margin-top: 15px;
@@ -2354,7 +2348,6 @@ tfoot th {
   .role-heading span {
     font-size: 13px;
   }
-  .role summary > p,
   .role-details li {
     font-size: 12px;
   }
@@ -2935,7 +2928,6 @@ tfoot th {
 /* Readable supporting copy across all layouts. */
 .project-description,
 .expertise-card > p,
-.role summary > p,
 .role-details li,
 .systems-copy p:not(.eyebrow),
 .approach-card p,

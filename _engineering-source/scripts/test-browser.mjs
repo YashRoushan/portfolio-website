@@ -97,11 +97,18 @@ async function pinnedSections(page) {
     await expect(title).not.toBeInViewport();
   }
 
-  const role = page.locator("#experience details").filter({ hasText: "319 Cisco ISE nodes" });
-  await role.locator("summary").press("Enter");
-  await expect(role).toHaveAttribute("open", "");
-  await role.locator("summary").press("Enter");
-  await expect(role).not.toHaveAttribute("open", "");
+  for (const role of await page.locator("#experience details").all()) {
+    const summary = role.locator("summary");
+    const firstPoint = role.locator(".role-details li").first();
+    await expect(summary.locator("p")).toHaveCount(0);
+    await expect(firstPoint).toBeHidden();
+    await summary.press("Enter");
+    await expect(role).toHaveAttribute("open", "");
+    await expect(firstPoint).toBeVisible();
+    await summary.press("Enter");
+    await expect(role).not.toHaveAttribute("open", "");
+    await expect(firstPoint).toBeHidden();
+  }
   await page.getByRole("link", { name: "Back to top" }).click();
   await expect.poll(scrollTop).toBe(0);
 
@@ -141,7 +148,7 @@ async function portfolio(page, mobile) {
   await expect(dashboard).toHaveJSProperty("currentSrc", new URL(mobile ? "art/stock-chart.webp" : "art/stock-dashboard.webp", site).href);
   await expect(page.locator("#work article h3")).toHaveText(["Stock Atlas", "Task Planner", "Local IT Help Desk Chatbot"]);
   await expect(page.locator("#work + #experience")).toHaveCount(1);
-  await expect(page.locator("#experience summary").filter({ hasText: "319 Cisco ISE nodes" })).toContainText("3 SolarWinds dashboards");
+  await expect(page.locator("#experience .role-details li").filter({ hasText: "319 Cisco ISE nodes" })).toContainText("3 SolarWinds dashboards");
   await intro.getByRole("link", { name: "My background" }).click();
   await expect(page.getByRole("heading", { name: /Background & education/ })).toBeInViewport();
   const menu = page.getByRole("button", { name: /^(Open|Close) navigation$/ });

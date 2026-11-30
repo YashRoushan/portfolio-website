@@ -395,12 +395,11 @@ export function Home() {
                     </div>
                     <ChevronDown size={20} aria-hidden="true" />
                   </div>
-                  <p>{role.points[0]}</p>
                 </summary>
                 <div className="role-details">
                   <p className="technical-label">{role.location}</p>
                   <ul>
-                    {role.points.slice(1).map((point) => (
+                    {role.points.map((point) => (
                       <li key={point}>{point}</li>
                     ))}
                   </ul>
